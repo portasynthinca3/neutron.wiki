@@ -1,4 +1,3 @@
-# Building and Running
 So, you want to build and/or run this project. Great! You can do this in two ways:
 1. Building and running yourself
 2. Running a pre-built image
