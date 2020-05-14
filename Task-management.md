@@ -22,6 +22,6 @@ Nothing
 ### 2 - Load executable
 **nlib name**: `_task_load`\
 **Takes**:\
-`rsi` (`p0`): pointer to a zero-terminated string (the path if the file to load)\
+`rsi` (`p0`): pointer to a zero-terminated string (the path of the file to load)\
 **Returns**:\
 Status
