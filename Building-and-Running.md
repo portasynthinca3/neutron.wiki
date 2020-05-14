@@ -9,7 +9,9 @@ So, you want to build and/or run this project. Great! You can do this in two way
 4. Enter the clone directory: `cd neutron`
 5. Run the builder: `python3 builder.py`
 6. The resulting image (`neutron.iso`) is inside the `build` directory
-7. If you installed packages listed as "optional" in step 2, QEMU should automatically start, waiting for a `gdb` connection and/or to be unpaused. _You can configure the command that's being automatically run after a successful build in the `nbuild` file (for example, maybe you want to use another emulator)_
+7. If you installed packages listed as "optional" in step 2, QEMU should automatically start, waiting for a `gdb` connection and/or to be unpaused. _You can configure the command that's being automatically run after a successful build in the `nbuild` file (for example, maybe you want to use another emulator)_\
+
+You can see the example build process [here](https://asciinema.org/a/a4a5TOMq7oF6emDCOp734B1Of)
 # Running a pre-built image
 Download the latest .iso file from the "releases" section and use your favorite emulator or virtual machine! Some tips:
 1. In VirtualBox, you need to tick the `Enable EFI (special OSs only)` box in the virtual machine settings
