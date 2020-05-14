@@ -3,3 +3,4 @@ Upon executing the `syscall` instruction, the `rdi` register should contain the 
 ## Function numbers
 0. [[Graphics]]
 1. [[Task management]]
+2. [[Filesystem]]
