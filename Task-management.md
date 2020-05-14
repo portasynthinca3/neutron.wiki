@@ -1,6 +1,6 @@
 ## Definitions
-`ELF_STATUS_OK` (`0`) - the executable file was successfully loaded
-`ELF_STATUS_FILE_INACCESSIBLE` (`1`) - the executable file is inaccessible or non-existent
+`ELF_STATUS_OK` (`0`) - the executable file was successfully loaded\
+`ELF_STATUS_FILE_INACCESSIBLE` (`1`) - the executable file is inaccessible or non-existent\
 `ELF_STATUS_INCOMPATIBLE` (`2`) - the executable files is incompatible with the platform
 
 ## System call subfunction numbers
