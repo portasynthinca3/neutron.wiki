@@ -1,7 +1,7 @@
 # Introduction
 The application builder is distributed with the rest of the operating system source files. The main directory of this tool is `apps`. This directory resides inside the common Neutron directory and looks like this:\
 ![](https://i.imgur.com/QLRCGF7.png)\
-`build-app.py` is the application builder itself. The `nlib` directory contains the `nlib` library that you should probably use. It's a standard library that amongst other things provides convenient access to system calls. The rest of the directories contain applications. For example, `init` in this case contains the default initializer (just like something like `init.d` in Linux).
+`build-app.py` is the application builder itself. The `nlib` directory contains the `nlib` library that you should probably use (see also: [[nlib reference]]). It's a standard library that amongst other things provides convenient access to system calls. The rest of the directories contain applications. For example, `init` in this case contains the default initializer (just like something like `init.d` in Linux).
 
 # Application directory structure
 There is a file named `app.json` at its root. This file describes the application and has the following structure:\
