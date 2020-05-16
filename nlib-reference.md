@@ -1,5 +1,5 @@
 `nlib` is the standard library implementation for Neutron. It provides direct access to system calls and "ordinary" standard library functions. Here are functions that are implemented:\
-**String/memory operations**: `strcat`, `memcmp`, `strcmp`, `memset`, `memcpy`, `strcpy`, `memchr`, `strchr`, `strpbrk`, `strstr`, `strlen`, `atoi`, `atol`\
+**String/memory operations**: `strcat`, `memcmp`, `strcmp`, `memset`, `memcpy`, `strcpy`, `memchr`, `strchr`, `strpbrk`, `strstr`, `strlen`, `atoi`, `atol`, `sprintf`\
 **File I/O**: `fopen`, `fgetc`, `fgets`, `fread`\
 **Flow control**: `abort`, `exit`, `atexit`\
 **Maths**: `abs`, `rand`, `srand`\
