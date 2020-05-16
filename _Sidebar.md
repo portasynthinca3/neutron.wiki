@@ -2,6 +2,7 @@
 * [[Building and Running]]
 * [[Writing Applications]]
   * [[How to Write Applications Using the Builder]]
+    * [[nlib reference]]
   * [[System Calls]]
     * [[Graphics]]
     * [[Task management]]
