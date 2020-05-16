@@ -3,4 +3,4 @@
 **File I/O**: `fopen`, `fgetc`, `fgets`, `fread`\
 **Flow control**: `abort`, `exit`, `atexit`\
 **Maths**: `abs`, `rand`, `srand`\
-Function names for system call wrappers are listed in the [[System Calls]] section.\
+Function names for system call wrappers are listed in the [[System Calls]] section.
