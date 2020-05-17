@@ -7,3 +7,4 @@ A system call always returns a value. If the value returned is `0xFFFFFFFFFFFFFF
 0. [[Graphics]]
 1. [[Task management]]
 2. [[Filesystem]]
+3. [[Kernel messages]]
