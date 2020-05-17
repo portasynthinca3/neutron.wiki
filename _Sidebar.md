@@ -7,3 +7,4 @@
     * [[Graphics]]
     * [[Task management]]
     * [[Filesystem]]
+    * [[Kernel messages]]
