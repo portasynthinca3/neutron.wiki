@@ -8,6 +8,7 @@
 
 ### Task privileges
 `TASK_PRIVL_KMESG` (`1 << 0`) - access the kernel message buffer (read/append)
+`TASK_PRIVL_INHERIT` (`1 << 63`) - inherits the privileges from the current task
 
 ## System call subfunction numbers
 
