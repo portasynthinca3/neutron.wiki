@@ -1,7 +1,13 @@
 ## Definitions
+
+### ELF load status
 `ELF_STATUS_OK` (`0`) - the executable file was successfully loaded\
 `ELF_STATUS_FILE_INACCESSIBLE` (`1`) - the executable file is inaccessible or non-existent\
-`ELF_STATUS_INCOMPATIBLE` (`2`) - the executable files is incompatible with the platform
+`ELF_STATUS_INCOMPATIBLE` (`2`) - the executable files is incompatible with the platform\
+`ELF_STATUS_ESCALATION_ERROR` (`3`) - the requested privileges are non-existent in the current process and the user has disallowed the escalation
+
+### Task privileges
+`TASK_PRIVL_KMESG` (`1 << 0`) - access the kernel message buffer (read/append)
 
 ## System call subfunction numbers
 
@@ -23,5 +29,6 @@ Nothing
 **nlib name**: `_task_load`\
 **Takes**:\
 `rsi` (`p0`): pointer to a zero-terminated string (the path of the file to load)\
+`rdx` (`p1`): privileges of the task\
 **Returns**:\
-Status
+ELF file load status (see the `Definitions` section above)
