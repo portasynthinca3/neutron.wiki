@@ -14,6 +14,10 @@
 `FS_RD_STATUS_ERROR` (`5`) - There was an error trying to read the file\
 `FS_RD_STATUS_EOF` (`6`) - End of File (EOF) has been reached while reading
 
+### Special paths
+`/bridge/<pid>` - The bridge between the current process and the process with PID `<pid>`. See `Bridges` section below\
+`/bridge/pending` - This virtual file lists all processes that have pending data to this process in the buffer. See `Bridges` section below
+
 ## System call subfunction numbers
 
 ### 0 - Open file
@@ -32,4 +36,29 @@ Else, it's a status code (see the `Definitions` section above)
 `rdx` (`p1`) - pointer to the buffer to read the data into\
 `r8` (`p2`) - the amount of bytes to read\
 **Returns**:\
-The count of bytes that were actually read in the lower 32 bits, status code in the higher 32 bits.\
+The count of bytes that were actually read in the lower 32 bits, status code in the higher 32 bits.
+
+### 2 - Write bytes
+**nlib name**: `_fs_write_bytes`\
+**Takes**:\
+`rsi` (`p0`) - internal structure pointer returned by subfunction `0` (Open file)\
+`rdx` (`p1`) - pointer to the buffer to write the data from\
+`r8` (`p2`) - the amount of bytes to write\
+**Returns**:\
+The count of bytes that were actually written in the lower 32 bits, status code in the higher 32 bits.
+
+## Bridges
+Bridges are a way for processes to communicate with each other.\
+To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned. If there's not enough space in the buffer, only some data is written.\
+To read data from the process, one should read data from the `/bridge/<pid>` virtual file.\
+To get the list of processes that have sent data to the current one, one should read the `/bridge/pending` virtual file. Each read, no matter the size and previous reads, returns the following structure:
+| Offset  | Size | Name                               |
+|---------|------|------------------------------------|
+| 0       | 4    | Number of entries (n)              |
+| 4       | 4    | Entry 0: PID                       |
+| 8       | 4    | Entry 0: number of bytes pending   |
+| 12      | 4    | Entry 1: PID                       |
+| 16      | 4    | Entry 1: number of bytes pending   |
+| ...     | ...  | ...                                |
+| 4+(n*8) | 4    | Entry n-1: PID                     |
+| 8+(n*8) | 4    | Entry n-1: number of bytes pending |
