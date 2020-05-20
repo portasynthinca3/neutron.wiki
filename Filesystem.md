@@ -12,7 +12,7 @@
 `FS_STATUS_FILE_BUSY` (`3`) - The requested file is taken by another process\
 `FS_RD_STATUS_INVL_PTR` (`4`) - The specified internal structure pointer is invalid for the current process\
 `FS_RD_STATUS_ERROR` (`5`) - There was an error trying to read the file\
-`FS_RD_STATUS_EOF` (`6`) - End of File (EOF) has been reached while reading
+`FS_RD_STATUS_EOF` (`6`) - End of File (EOF) has been reached while reading or end of buffer has been reached while writing
 
 ### Special paths
 `/bridge/<pid>` - The bridge between the current process and the process with PID `<pid>`. See `Bridges` section below\
