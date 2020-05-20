@@ -49,7 +49,7 @@ The count of bytes that were actually written in the lower 32 bits, status code 
 
 ## Bridges
 Bridges are a way for processes to communicate with each other.\
-To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned. If there's not enough space in the buffer, only some data is written.\
+To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file. If there's not enough space in the buffer, only some data is written.\
 To read data from the process, one should read data from the `/bridge/<pid>` virtual file.\
 To get the list of processes that have sent data to the current one, one should read the `/bridge/pending` virtual file. Each read, no matter the size and previous reads, returns the following structure:
 | Offset  | Size | Name                               |
