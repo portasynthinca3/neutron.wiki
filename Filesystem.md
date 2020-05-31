@@ -51,6 +51,7 @@ The count of bytes that were actually written in the lower 32 bits, status code 
 Bridges are a way for processes to communicate with each other.\
 To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file. If there's not enough space in the buffer, only some data is written and the number of the bytes written is returned along with the `FS_RD_STATUS_EOF` status code.\
 To read data from the process, one should read data from the `/bridge/<pid>` virtual file. If process with the specfied PID doesn't exist or the process with the specified PID hasn't opened a bridge to the current process, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file.\
+Bridge files should be opened with read/write access only. Attempts to open the file as read-only or write-only result in the `FS_STATUS_MODE_NOT_APPLICABLE` status code.\
 To get the list of processes that have sent data to the current one, one should read the `/bridge/pending` virtual file. Each read, no matter the previous reads, returns the following structure (truncated to the requested size):
 | Offset  | Size | Name                               |
 |---------|------|------------------------------------|
@@ -62,3 +63,5 @@ To get the list of processes that have sent data to the current one, one should 
 | ...     | ...  | ...                                |
 | 4+(n*8) | 4    | Entry n-1: PID                     |
 | 8+(n*8) | 4    | Entry n-1: number of bytes pending |
+
+Bridge list file should be opened with read-only access.
