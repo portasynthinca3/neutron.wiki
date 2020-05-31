@@ -49,9 +49,9 @@ The count of bytes that were actually written in the lower 32 bits, status code 
 
 ## Bridges
 Bridges are a way for processes to communicate with each other.\
-To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file. If there's not enough space in the buffer, only some data is written.\
-To read data from the process, one should read data from the `/bridge/<pid>` virtual file. If process with the specfied PID doesn't exist or the process with the specified PID hasn't opened a bridge to the current process for writing, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file.\
-To get the list of processes that have sent data to the current one, one should read the `/bridge/pending` virtual file. Each read, no matter the size and previous reads, returns the following structure:
+To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file. If there's not enough space in the buffer, only some data is written and the number of the bytes written is returned along with the `FS_RD_STATUS_EOF` status code.\
+To read data from the process, one should read data from the `/bridge/<pid>` virtual file. If process with the specfied PID doesn't exist or the process with the specified PID hasn't opened a bridge to the current process, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file.\
+To get the list of processes that have sent data to the current one, one should read the `/bridge/pending` virtual file. Each read, no matter the previous reads, returns the following structure (truncated to the requested size):
 | Offset  | Size | Name                               |
 |---------|------|------------------------------------|
 | 0       | 4    | Number of entries (n)              |
