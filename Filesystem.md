@@ -53,15 +53,19 @@ To send data to the process, one should write data to the `/bridge/<pid>` virtua
 To read data from the process, one should read data from the `/bridge/<pid>` virtual file. If process with the specfied PID doesn't exist or the process with the specified PID hasn't opened a bridge to the current process, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file.\
 Bridge files should be opened with read/write access only. Attempts to open the file as read-only or write-only result in the `FS_STATUS_MODE_NOT_APPLICABLE` status code.\
 To get the list of processes that have sent data to the current one, one should read the `/bridge/pending` virtual file. Each read, no matter the previous reads, returns the following structure (truncated to the requested size):
-| Offset  | Size | Name                               |
-|---------|------|------------------------------------|
-| 0       | 4    | Number of entries (n)              |
-| 4       | 4    | Entry 0: PID                       |
-| 8       | 4    | Entry 0: number of bytes pending   |
-| 12      | 4    | Entry 1: PID                       |
-| 16      | 4    | Entry 1: number of bytes pending   |
-| ...     | ...  | ...                                |
-| 4+(n*8) | 4    | Entry n-1: PID                     |
-| 8+(n*8) | 4    | Entry n-1: number of bytes pending |
+| Offset    | Size | Name                               |
+|-----------|------|------------------------------------|
+| 0         | 4    | Number of entries (n)              |
+| 4         | 4    | Entry 0: PID                       |
+| 8         | 4    | Entry 0: number of bytes pending   |
+| 12        | 8    | Entry 0: file handle pointer       |
+| 20        | 4    | Entry 1: PID                       |
+| 24        | 4    | Entry 1: number of bytes pending   |
+| 28        | 8    | Entry 1: file handle pointer       |
+| ...       | ...  | ...                                |
+| 4+(n*16)  | 4    | Entry n-1: PID                     |
+| 8+(n*16)  | 4    | Entry n-1: number of bytes pending |
+| 12+(n*16) | 8    | Entry n-1: file handle pointer     |
 
+File handle pointer is `NULL` if the current process hasn't opened a bridge to the corresponding process.\
 Bridge list file should be opened with read-only access.
