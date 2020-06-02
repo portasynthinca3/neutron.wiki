@@ -12,23 +12,24 @@
 `FS_STATUS_FILE_BUSY` (`3`) - The requested file is taken by another process\
 `FS_RD_STATUS_INVL_PTR` (`4`) - The specified internal structure pointer is invalid for the current process\
 `FS_RD_STATUS_ERROR` (`5`) - There was an error trying to read the file\
-`FS_RD_STATUS_EOF` (`6`) - End of File (EOF) has been reached while reading or end of buffer has been reached while writing
-`
+`FS_RD_STATUS_EOF` (`6`) - End of File (EOF) has been reached while reading or end of buffer has been reached while writing\
+`FS_STATUS_ALREADY_OPENED` (`7`) - The current process has already opened this file\
+`FS_STATUS_SEEK_ERROR` (`8`) - The current file doesn't support seeking
 
 ### Special paths
 #### Bridges
-`/bridge/<pid>` - the bridge between the current process and the process with PID `<pid>`. See `Bridges` section below\
-`/bridge/pending` - lists all processes that have pending data to this process in the buffer. See `Bridges` section below
+`/bridge/<pid>` - the bridge between the current process and the process with PID `<pid>`. See `Bridges` section below. *[unseekable]*\
+`/bridge/pending` - lists all processes that have pending data to this process in the buffer. See `Bridges` section below. *[unseekable]*
 #### System info
 Access to these files requires the `TASK_PRIVL_SYSFILES` privilege. See [[Task Management]] for details.\
 `/sys/cpufq` - reads the CPU frequency in Hz in decimal representation. Read-only.\
 `/sys/kvern` - reads the kernel version number in decimal representation. Read-only.\
 `/sys/kvers` - reads the kernel version string. Read-only.\
-`/sys/dres` - reads the display resolution string in the `<X>x<Y>` format. Read-only.\
+`/sys/dres` - reads the display resolution string in the `<X>x<Y>` format. Read-only.
 #### Devices
 Access to these files requires the `TASK_PRIVL_DEVFILES` privilege. See [[Task Management]] for details.\
-`/dev/ps21` - reads and writes data from/to the first PS/2 port.\
-`/dev/ps22` - reads and writes data from/to the second PS/2 port.\
+`/dev/ps21` - reads and writes data from/to the first PS/2 port. *[unseekable]*\
+`/dev/ps22` - reads and writes data from/to the second PS/2 port. *[unseekable]*\
 `/dev/fb` - reads or writes the framebuffer.
 
 ## System call subfunction numbers
@@ -59,6 +60,16 @@ The count of bytes that were actually read in the lower 32 bits, status code in 
 `r8` (`p2`) - the amount of bytes to write\
 **Returns**:\
 The count of bytes that were actually written in the lower 32 bits, status code in the higher 32 bits.
+
+### 3 - Seek
+**nlib name**: `_fs_seek`\
+**Takes**:\
+`rsi` (`p0`) - internal structure pointer returned by subfunction `0` (Open file)\
+`rdx` (`p1`) - absolute position in file to seek\
+**Returns**:\
+`FS_RD_STATUS_EOF` if the specified position exceeds file or buffer limits\
+`FS_STATUS_SEEK_ERROR` if the file doesn't support seeking\
+`FS_STATUS_FILE_OK` on success
 
 ## Bridges
 Bridges are a way for processes to communicate with each other.\
