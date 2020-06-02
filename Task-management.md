@@ -7,8 +7,9 @@
 `ELF_STATUS_ESCALATION_ERROR` (`3`) - the requested privileges are non-existent in the current process and the user has disallowed the escalation
 
 ### Task privileges
-`TASK_PRIVL_KMESG` (`1 << 0`) - access the kernel message buffer (read/append)
-`TASK_PRIVL_INHERIT` (`1 << 63`) - inherits the privileges from the current task
+`TASK_PRIVL_KMESG` (`1 << 0`) - access the kernel message buffer (read/append)\
+`TASK_PRIVL_SUDO_MODE` (`1 << 1`) - after the first approved escalation request this privilege is set. When it is set, subsequent escalation requests are always approved\
+`TASK_PRIVL_INHERIT` (`1 << 63`) - inherits the privileges from the current task except for `TASK_PRIVL_SUDO_MODE`
 
 ## System call subfunction numbers
 
