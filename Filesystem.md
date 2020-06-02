@@ -71,6 +71,13 @@ The count of bytes that were actually written in the lower 32 bits, status code 
 `FS_STATUS_SEEK_ERROR` if the file doesn't support seeking\
 `FS_STATUS_FILE_OK` on success
 
+### 4 - Close file
+**nlib name**: `_fs_close`\
+**Takes**:\
+`rsi` (`p0`) - internal structure pointer returned by subfunction `0` (Open file)\
+**Returns**:\
+`FS_STATUS_FILE_OK` on success
+
 ## Bridges
 Bridges are a way for processes to communicate with each other.\
 To send data to the process, one should write data to the `/bridge/<pid>` virtual file. The data gets sent to process with PID `<pid>`. If process with the specfied PID doesn't exist, code `FS_STATUS_FILE_DOESNT_EXIST` is returned upon trying to open the file. If there's not enough space in the buffer, only some data is written and the number of the bytes written is returned along with the `FS_RD_STATUS_EOF` status code.\
