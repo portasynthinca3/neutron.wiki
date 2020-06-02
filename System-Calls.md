@@ -4,7 +4,7 @@ Upon executing the `syscall` instruction, the `rdi` register should contain the 
 # System-wide definitions
 A system call always returns a value. If the value returned is `0xFFFFFFFFFFFFFFFF` and it should not be returned by the nature of the system call, this means that an attempt was made to violate protection mechanisms. For example, drawing a rectangle outside of the screen borders would return this value.
 # Function numbers
-0. [[Graphics]]
+0. [[Utility]]
 1. [[Task management]]
 2. [[Filesystem]]
 3. [[Kernel messages]]
