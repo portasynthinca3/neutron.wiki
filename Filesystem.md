@@ -16,8 +16,19 @@
 `
 
 ### Special paths
-`/bridge/<pid>` - The bridge between the current process and the process with PID `<pid>`. See `Bridges` section below\
-`/bridge/pending` - This virtual file lists all processes that have pending data to this process in the buffer. See `Bridges` section below
+#### Bridges
+`/bridge/<pid>` - the bridge between the current process and the process with PID `<pid>`. See `Bridges` section below\
+`/bridge/pending` - lists all processes that have pending data to this process in the buffer. See `Bridges` section below
+#### System info
+Access to these files requires the `TASK_PRIVL_SYSFILES` privilege. See [[Task Management]] for details.\
+`/sys/cpufq` - reads the CPU frequency in decimal representation. Read-only.\
+`/sys/kvern` - reads the kernel version number in decimal representation. Read-only.\
+`/sys/kvers` - reads the kernel version string. Read-only.\
+`/sys/dres` - reads the display resolution string in the `<X>x<Y>` format. Read-only.
+#### Devices
+Access to these files requires the `TASK_PRIVL_DEVFILES` privilege. See [[Task Management]] for details.\
+`/dev/ps21` - reads and writes data from/to the first PS/2 port.\
+`/dev/ps22` - reads and writes data from/to the second PS/2 port.
 
 ## System call subfunction numbers
 
