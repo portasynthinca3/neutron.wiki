@@ -1,7 +1,7 @@
 ## System call subfunction numbers
 
 ### 0 - Create a message in the kernel message buffer
-Note that this is a privileged instruction. See [[Task management]] for details\
+Note that this is a privileged system call. See [[Task management]] for details\
 **nlib name**: `_km_write`\
 **Takes**:\
 `rsi` (`p0`): pointer to a null-terminated string (filename). Must be no longer than 64 characters.\
