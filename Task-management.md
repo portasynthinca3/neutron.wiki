@@ -15,17 +15,17 @@
 
 ## System call subfunction numbers
 
-### 0 - Get task UID
-**nlib name**: `_task_get_uid`\
+### 0 - Get task PID
+**nlib name**: `_task_get_pid`\
 **Takes**:\
 nothing\
 **Returns**:\
-The UID of this task
+The PID of this task
 
 ### 1 - Terminate task
 **nlib name**: `_task_terminate`\
 **Takes**:\
-`rsi` (`p0`): UID of the task to terminate\
+`rsi` (`p0`): PID of the task to terminate\
 **Returns**:\
 Nothing
 
@@ -36,3 +36,19 @@ Nothing
 `rdx` (`p1`): privileges of the task\
 **Returns**:\
 ELF file load status (see the `Definitions` section above)
+
+### 3 - Allocate pages
+Allocates a specified amount of 4KiB pages and maps them for the current process. Virtual memory pages are placed sequentially at the starting address.\
+**nlib name**: `_task_palloc`\
+**Takes**:\
+`rsi` (`p0`): number of the pages to allocate\
+**Returns**:\
+Pointer to the start of the first page on success, `NULL` on failure.
+
+### 4 - Free pages
+Deallocates previously allocated pages and unmaps them for the current process.\
+**nlib name**: `_task_pfree`\
+**Takes**:\
+`rsi` (`p0`): pointer to the start of the first page\
+**Returns**:\
+nothing
