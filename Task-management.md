@@ -10,7 +10,7 @@
 `TASK_PRIVL_KMESG` (`1 << 0`) - access the kernel message buffer (read/append)\
 `TASK_PRIVL_SUDO_MODE` (`1 << 1`) - after the first approved escalation request this privilege is set. When it is set, subsequent escalation requests are always approved\
 `TASK_PRIVL_SYSFILES` (`1 << 2`) - allows access to virtual files in the `/sys/` directory\
-`TASK_PRIVL_SYSFILES` (`1 << 3`) - allows access to virtual files in the `/dev/` directory\
+`TASK_PRIVL_DEVFILES` (`1 << 3`) - allows access to virtual files in the `/dev/` directory\
 `TASK_PRIVL_INHERIT` (`1 << 63`) - inherits the privileges from the current task except for `TASK_PRIVL_SUDO_MODE`
 
 ## System call subfunction numbers
