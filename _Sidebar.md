@@ -4,7 +4,7 @@
   * [[How to Write Applications Using the Builder]]
     * [[nlib reference]]
   * [[System Calls]]
-    * [[Graphics]]
+    * [[Utility]]
     * [[Task management]]
     * [[Filesystem]]
     * [[Kernel messages]]
