@@ -21,7 +21,7 @@
 `/bridge/pending` - lists all processes that have pending data to this process in the buffer. See `Bridges` section below
 #### System info
 Access to these files requires the `TASK_PRIVL_SYSFILES` privilege. See [[Task Management]] for details.\
-`/sys/cpufq` - reads the CPU frequency in decimal representation. Read-only.\
+`/sys/cpufq` - reads the CPU frequency in Hz in decimal representation. Read-only.\
 `/sys/kvern` - reads the kernel version number in decimal representation. Read-only.\
 `/sys/kvers` - reads the kernel version string. Read-only.\
 `/sys/dres` - reads the display resolution string in the `<X>x<Y>` format. Read-only.
