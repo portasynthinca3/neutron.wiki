@@ -1,9 +1,9 @@
 ## Definitions
 
 ### File modes
-`FS_MODE_READ` (`0`) - Read only\
-`FS_MODE_WRITE` (`1`) - Erase file if exists, create a new one else, write\
-`FS_MODE_APPEND` (`2`) - Create a file if it doesn't exist, write
+`FS_MODE_READ` (`1`) - Read only\
+`FS_MODE_WRITE` (`2`) - Erase file if exists, create a new one else, write\
+`FS_MODE_APPEND` (`4`) - Create a file if it doesn't exist, write
 
 ### Status codes
 `FS_STATUS_FILE_OK` (`0`) - The requested operation performed successfully\
@@ -13,6 +13,7 @@
 `FS_RD_STATUS_INVL_PTR` (`4`) - The specified internal structure pointer is invalid for the current process\
 `FS_RD_STATUS_ERROR` (`5`) - There was an error trying to read the file\
 `FS_RD_STATUS_EOF` (`6`) - End of File (EOF) has been reached while reading or end of buffer has been reached while writing
+`
 
 ### Special paths
 `/bridge/<pid>` - The bridge between the current process and the process with PID `<pid>`. See `Bridges` section below\
