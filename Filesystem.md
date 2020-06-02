@@ -30,7 +30,7 @@ Access to these files requires the `TASK_PRIVL_SYSFILES` privilege. See [[Task M
 Access to these files requires the `TASK_PRIVL_DEVFILES` privilege. See [[Task Management]] for details.\
 `/dev/ps21` - reads and writes data from/to the first PS/2 port. *[unseekable]*\
 `/dev/ps22` - reads and writes data from/to the second PS/2 port. *[unseekable]*\
-`/dev/fb` - reads or writes the framebuffer.
+`/dev/fb` - writes the framebuffer. Write-only.\
 
 ## System call subfunction numbers
 
