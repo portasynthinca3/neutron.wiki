@@ -25,12 +25,13 @@ Access to these files requires the `TASK_PRIVL_SYSFILES` privilege. See [[Task M
 `/sys/cpufq` - reads the CPU frequency in Hz in decimal representation. Read-only.\
 `/sys/kvern` - reads the kernel version number in decimal representation. Read-only.\
 `/sys/kvers` - reads the kernel version string. Read-only.\
-`/sys/dres` - reads the display resolution string in the `<X>x<Y>` format. Read-only.
+`/sys/dres` - reads the display resolution string in the `<X>x<Y>` format. Read-only.\
+`/sys/time` - reads the current timestamp. It's _highly_ recommended to be stored as a signed 64-bit value. The stamp counts milliseconds since midnight Jan 1, 1970 (just like Unix timestamp, but in milliseconds)
 #### Devices
 Access to these files requires the `TASK_PRIVL_DEVFILES` privilege. See [[Task Management]] for details.\
 `/dev/ps21` - reads and writes data from/to the first PS/2 port. *[unseekable]*\
 `/dev/ps22` - reads and writes data from/to the second PS/2 port. *[unseekable]*\
-`/dev/fb` - writes the framebuffer. Write-only.\
+`/dev/fb` - writes the framebuffer. Write-only.
 
 ## System call subfunction numbers
 
