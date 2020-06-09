@@ -1,6 +1,8 @@
 * [[Home]]
 * [[Building and Running]]
 * [[Writing Applications]]
+  * [[GUI]]
+    * [[NWDL]]
   * [[How to Write Applications Using the Builder]]
     * [[nlib reference]]
   * [[System Calls]]
