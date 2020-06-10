@@ -28,3 +28,9 @@ while((element = ll_iter(list, direction))){
 }
 ```
 Supplying an index that is out of the bounds of the list to any function can result in undefined behavior.
+# Dictionaries
+I wanted to go full python and implement dictionaries as well. Dictionaries are just lists of key-pair values. Here is what functions they provide:\
+`dict_t* dict_create(void)` creates a dictionary\
+`void dict_destroy(dict_t* dict)` destroys a dictionary\
+`void dict_set(dict_t* dict, char* key, void* val)` sets the value of a key\
+`void* dict_get(dict_t* dict, char* key)` gets the value of a key
