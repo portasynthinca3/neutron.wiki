@@ -4,7 +4,7 @@
 **File I/O**: `fopen`, `fgetc`, `fgets`, `fread`, `fputc`, `fputs`, `fwrite`, `fseek` *(not to spec)*, `fclose`\
 **Flow control**: `abort`, `exit`, `atexit`\
 **Maths**: `abs`, `rand`, `srand`\
-**Memory control**: `malloc` *(very inefficient implementation)*, `free`
+**Memory control**: `malloc` *(very inefficient implementation, a new implementation is currently staging)*, `free`
 # System calls
 Generic function: `_syscall`\
 Function names for system call wrappers are listed in the [[System Calls]] section.
